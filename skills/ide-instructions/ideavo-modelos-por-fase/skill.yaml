@@ -1,0 +1,38 @@
+schemaVersion: 1
+id: ideavo-modelos-por-fase
+version: 0.1.0
+status: experimental
+category: ide-instructions
+name:
+  es: Selección de modelos por fase en Ideavo
+  en: Model selection by phase in Ideavo
+summary:
+  es: Separa el análisis y la implementación de funciones nuevas con un relevo de contexto acotado.
+  en: Separate analysis and implementation of new features with a focused context handoff.
+tags:
+  - ideavo
+  - ai-models
+  - plan-build
+maintainers:
+  - community
+license: Apache-2.0
+locales:
+  - es
+  - en
+compatibility:
+  - universal
+capabilities:
+  - files
+riskLevel: low
+inputs:
+  es:
+    - Proyecto seleccionado, estado de producción, alcance de la función y modelos autorizados.
+  en:
+    - Selected project, production status, feature scope, and approved models.
+outputs:
+  es:
+    - Plan acotado, cambio revisable y resultados de las pruebas.
+  en:
+    - Focused plan, reviewable change, and test results.
+dependencies: []
+lastReviewed: 2026-12-13

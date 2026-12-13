@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "es",
-  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -466,6 +466,20 @@
             "onboarding"
           ],
           "source": "../../skills/ide-instructions/ideavo-instructions-setup/locales/es/SKILL.md"
+        },
+        {
+          "id": "ideavo-modelos-por-fase",
+          "name": "Selección de modelos por fase en Ideavo",
+          "summary": "Separa el análisis y la implementación de funciones nuevas con un relevo de contexto acotado.",
+          "version": "0.1.0",
+          "status": "experimental",
+          "riskLevel": "low",
+          "tags": [
+            "ideavo",
+            "ai-models",
+            "plan-build"
+          ],
+          "source": "../../skills/ide-instructions/ideavo-modelos-por-fase/locales/es/SKILL.md"
         }
       ]
     }

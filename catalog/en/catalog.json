@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "en",
-  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "generatedAt": "2026-12-13T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -466,6 +466,20 @@
             "onboarding"
           ],
           "source": "../../skills/ide-instructions/ideavo-instructions-setup/locales/en/SKILL.md"
+        },
+        {
+          "id": "ideavo-modelos-por-fase",
+          "name": "Model selection by phase in Ideavo",
+          "summary": "Separate analysis and implementation of new features with a focused context handoff.",
+          "version": "0.1.0",
+          "status": "experimental",
+          "riskLevel": "low",
+          "tags": [
+            "ideavo",
+            "ai-models",
+            "plan-build"
+          ],
+          "source": "../../skills/ide-instructions/ideavo-modelos-por-fase/locales/en/SKILL.md"
         }
       ]
     }
