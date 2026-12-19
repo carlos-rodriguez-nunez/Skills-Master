@@ -1,14 +1,14 @@
 schemaVersion: 1
 id: isolated-environments-functional-seeds
-version: 0.1.0
+version: 0.1.1
 status: experimental
 category: web-development
 name:
   es: Entornos aislados, semillas funcionales y autologin DEV
   en: Isolated environments, functional seeds and DEV autologin
 summary:
-  es: Preparar datos ficticios persistidos que ejercitan funciones reales, separar desarrollo, Preview y producción, y verificar acceso por rol solo en DEV.
-  en: Prepare persisted fictional data that exercises real functions, separate development, Preview and production, and verify role access only in DEV.
+  es: Separar DEV, Preview y producción, conservar semillas funcionales y, en Ideavo, verificar iterativamente en desarrollo y reservar Preview para el pase final completo.
+  en: Separate DEV, Preview and production, keep functional seeds, and for Ideavo verify iteratively in development while reserving Preview for the complete final pass.
 tags:
   - development
   - seeds
@@ -42,4 +42,4 @@ outputs:
   en:
     - Environment matrix, verified seeds, confined DEV access and negative-test evidence.
 dependencies: []
-lastReviewed: 2026-11-24
+lastReviewed: 2026-12-19
