@@ -33,8 +33,8 @@ Esta skill se añade a un proyecto cuando se necesita. Describe un procedimiento
 
 Registra para DEV, Preview y producción: proyecto, servidor, base, rol de aplicación, rol de migración si existe, referencia del secreto, volumen, origen web y efectos permitidos. No incluyas valores secretos.
 
-- DEV tiene su propia base, usuarios y contraseñas. Mantiene semillas ficticias funcionales para probar la rama de trabajo.
-- Preview tiene su propia base, usuarios y contraseñas. Usa sus propias semillas ficticias cuando se necesiten y permanece protegida contra acceso público. Los pagos usan test, nunca live.
+- DEV tiene su propia base, usuarios y contraseñas. Mantiene semillas ficticias funcionales para probar la rama de trabajo. En proyectos Ideavo, usa la base de desarrollo existente o aprovisiona una aislada cuando haga falta, y realiza allí toda la verificación iterativa.
+- Preview tiene su propia base, usuarios y contraseñas. Usa sus propias semillas ficticias cuando se necesiten y permanece protegida contra acceso público. En proyectos Ideavo se reserva para la verificación final completa del candidato antes de producción, no para pruebas iterativas. Los pagos usan test, nunca live.
 - Producción contiene datos reales, sin semillas de prueba ni accesos DEV.
 - No compartas credenciales, cookies, sesiones, claves de firma ni accesos entre entornos. Un nombre que contiene `dev` no acredita aislamiento.
 
@@ -74,6 +74,8 @@ No basta `NODE_ENV !== production`, el hostname, un sufijo en la base ni un úni
 En Preview y producción el selector no aparece y el endpoint no emite sesiones, aunque se copien flags DEV o se llame directamente. Añade gates de compilación o despliegue que detecten configuración incompatible, sin suponer que ocultar UI elimina la ruta. Documenta retirada y reconexión segura tras recrear el sandbox.
 
 ### 5. Probar y entregar por gates
+
+En proyectos Ideavo, completa primero toda la verificación iterativa y los casos de aceptación en desarrollo, usando la base existente o una base de desarrollo aislada aprovisionada si hace falta. Cuando el candidato completo ya pase esos gates, usa Preview solo para una verificación final completa antes de producción; no hagas ciclos de pruebas iterativas allí.
 
 Conserva evidencia del SHA, destino, rol y resultado, sin datos secretos. Verifica al menos:
 

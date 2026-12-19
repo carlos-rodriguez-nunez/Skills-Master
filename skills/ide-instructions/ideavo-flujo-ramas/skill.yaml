@@ -1,14 +1,14 @@
 schemaVersion: 1
 id: ideavo-flujo-ramas
-version: 0.1.0
+version: 0.1.1
 status: experimental
 category: ide-instructions
 name:
   es: Flujo de ramas en Ideavo
   en: Branch Flow in Ideavo
 summary:
-  es: Flujo de ramas desarrollo, preview y production en proyectos Ideavo, con tratamiento de ramas de historia disjunta.
-  en: Branch flow desarrollo, preview and production in Ideavo projects, including disjoint-history branches.
+  es: Flujo de ramas desarrollo, preview y production en Ideavo, con verificación en desarrollo y Preview reservado al pase final completo.
+  en: Branch flow for desarrollo, preview and production in Ideavo, with verification in development and Preview reserved for the complete final pass.
 tags:
   - ideavo
   - git
@@ -33,8 +33,8 @@ inputs:
     - Repository, current branches and SHAs, live environment configuration, and owner authority.
 outputs:
   es:
-    - Flujo de promoción documentado y verificado por versión, con estado de ramas y evidencia de sus gates.
+    - Flujo de promoción documentado, verificación en desarrollo y pase final en Preview, con estado de ramas y evidencia de los gates.
   en:
-    - Documented promotion flow verified per version, with branch status and gate evidence.
+    - Documented promotion flow, development verification and final Preview pass, with branch status and gate evidence.
 dependencies: []
-lastReviewed: 2026-11-24
+lastReviewed: 2026-12-19

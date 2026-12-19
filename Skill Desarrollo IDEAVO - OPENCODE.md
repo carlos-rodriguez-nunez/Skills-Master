@@ -289,7 +289,7 @@ Activa el flujo específico de autenticación cuando la tarea implique login, cu
 - Evita confiar en roles enviados por el cliente.
 - No expongas diferencias innecesarias entre usuarios existentes e inexistentes.
 - Añade pruebas de usuario anónimo, usuario normal, administrador y roles especiales.
-- Usa cuentas de prueba aisladas para Preview.
+- Durante el desarrollo y la verificación iterativa, usa cuentas de desarrollo; reserva las cuentas de Preview para la verificación final completa del candidato antes de producción.
 
 ## Archivos y almacenamiento
 
@@ -316,7 +316,7 @@ Para Stripe, correo, SMS, CRM, pagos, KYC, almacenamiento o APIs de terceros:
 - Define timeouts y límites de reintento.
 - Registra identificadores no sensibles para trazabilidad.
 - No guardes respuestas completas si contienen PII.
-- Prueba primero en Preview o sandbox.
+- En proyectos Ideavo, desarrolla y repite las pruebas en desarrollo con una base de datos existente o aislada aprovisionada cuando haga falta; usa Preview solo para la verificación final completa antes de producción. Para otras integraciones, prueba primero en un sandbox autorizado.
 - No ejecutes pagos, verificaciones reales, envíos o cambios irreversibles sin confirmación.
 
 ## Git y checkpoints
@@ -351,10 +351,10 @@ Después:
 Cuando el repositorio tenga ramas gobernadas, respeta su ruta exacta. Un patrón recomendado es:
 
 ```text
-feature -> integración real (master/main) -> preview (SHA exacto) -> producción (mismo SHA)
+feature -> integración real (master/main) -> verificación en desarrollo -> preview (verificación final del SHA exacto) -> producción (mismo SHA)
 ```
 
-Las ramas de entorno estables (`preview`, `production`) son solo destinos de promoción: nunca se reapuntan a ramas de trabajo o configuración, y nunca se desarrolla en ellas. Todo cambio, incluida la configuración de despliegue, entra por una rama de funcionalidad y un PR hacia la integración real, sin saltarse CI. QA el SHA exacto en preview y promueve ese mismo SHA a producción. Congela la release como etiqueta/SHA inmutable más digest de imagen, nunca como rama `release/*` permanente; si el método de promoción genera un merge nuevo SHA, revalida el SHA final antes de producción y no afirmes que es el mismo commit.
+Las ramas de entorno estables (`preview`, `production`) son solo destinos de promoción: nunca se reapuntan a ramas de trabajo o configuración, y nunca se desarrolla en ellas. Todo cambio, incluida la configuración de despliegue, entra por una rama de funcionalidad y un PR hacia la integración real, sin saltarse CI. Para proyectos Ideavo, completa toda la verificación iterativa en desarrollo con la base existente o una aislada aprovisionada si hace falta; usa Preview una sola vez para la verificación final completa del candidato ya probado y promueve ese mismo SHA a producción. Si falla, vuelve a desarrollo y prepara un candidato completo nuevo antes del siguiente pase final. En otros proyectos, QA el SHA exacto en Preview y promueve ese mismo SHA a producción. Congela la release como etiqueta/SHA inmutable más digest de imagen, nunca como rama `release/*` permanente; si el método de promoción genera un merge nuevo SHA, revalida el SHA final antes de producción y no afirmes que es el mismo commit.
 
 Antes de promoción:
 
@@ -514,7 +514,7 @@ Explica en una frase qué se ha conseguido.
 ### Validación
 
 - Indica comandos ejecutados y resultado.
-- Separa pruebas locales, CI, Preview y producción.
+- Separa verificación en desarrollo, CI, verificación final de Preview y producción.
 
 ### Pendientes y bloqueos
 

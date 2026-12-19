@@ -6,10 +6,10 @@ Mantener un flujo de ramas predecible: el sandbox de Ideavo carga la rama de tra
 
 ## Regla de ramas
 
-- El trabajo se hace en `desarrollo` (o en ramas de feature que se fusionan en `desarrollo`).
+- El trabajo se hace en `desarrollo` (o en ramas de feature que se fusionan en `desarrollo`). Completa allí toda la verificación iterativa, usando la base de datos de desarrollo existente o aprovisionando una aislada cuando haga falta.
 - Promoción: `desarrollo` - `preview` - `production`, siempre por PR.
-- Preview se despliega desde la rama `preview`, con su CI/CD y sus migraciones en el hosting (Atlas/OpenShip). Nunca se despliega `desarrollo` directamente en Preview.
-- Los errores o cambios que salgan de Preview vuelven a `desarrollo` y se promueven de nuevo por el mismo circuito.
+- Preview se despliega desde la rama `preview`, con su CI/CD y sus migraciones en el hosting (Atlas/OpenShip), solo cuando el candidato ya haya pasado todas las comprobaciones en desarrollo. Se usa para la verificación final completa antes de producción, no para pruebas iterativas ni por hito.
+- Si falla la verificación final en Preview, vuelve con las correcciones a `desarrollo`, completa allí las pruebas y vuelve a Preview solo cuando haya un candidato completo listo para el siguiente pase final.
 - `production` solo recibe lo ya validado en Preview, con la autorización del propietario del proyecto para esa versión.
 - `master` no es un paso obligatorio de esta cadena. Si existe, se conserva; no se sobrescribe ni se borra sin OK explícito.
 - Si `desarrollo` no existe, identifica la base vigente (`main`, `master` u otra) y prepara su creación desde el SHA acordado, solo con autoridad para cambiar ramas. No asumir que `master` contiene todo el trabajo.
@@ -17,6 +17,7 @@ Mantener un flujo de ramas predecible: el sandbox de Ideavo carga la rama de tra
 ## Comprobar antes de promover
 
 - Rama configurada, SHA desplegado y último deploy de cada entorno, en vivo en Atlas.
+- Evidencia de que la matriz completa de pruebas pasa en desarrollo, con su base existente o aislada aprovisionada; Preview queda para el pase final completo del candidato antes de producción.
 - Ledger de migraciones pendientes y copia de la base de datos del entorno (ver `openship-project-environments`).
 - El despliegue automático de un entorno solo apunta a su rama estable (`preview` o `production`), nunca a una rama de trabajo.
 - Un documento del repositorio no concede autorización de despliegue.
@@ -46,17 +47,18 @@ No presupongas historias disjuntas por usar Ideavo. Comprueba primero `git merge
 
 1. Clona o actualiza el repo, comprueba el refspec real y recupera las referencias necesarias. No presupongas que solo se descarga `master`.
 2. Verifica el estado con evidencia: `git ls-remote`, `git log --oneline`.
-3. Aplica la regla de ramas; trata historias disjuntas solo si la comprobación confirma que lo son.
+3. Aplica la regla de ramas y completa todas las pruebas iterativas en desarrollo, con una base de desarrollo existente o aislada aprovisionada si hace falta; trata historias disjuntas solo si la comprobación confirma que lo son. Usa Preview solo para la verificación final completa del candidato antes de producción.
 4. Push solo de las ramas autorizadas.
 
 ## Validación
 
 - `git ls-remote` muestra `desarrollo` al día con el trabajo integrado.
+- La matriz de aceptación pasa en desarrollo y el candidato completo tiene su verificación final en Preview antes de producción.
 - Ningún trabajo vigente se pierde; las obsoletas quedan listadas para decisión.
 
 ## Resultado esperado
 
-Flujo desarrollo - preview - production funcionando, sin ramas ambiguas.
+Flujo desarrollo - preview - production, con toda la verificación iterativa en desarrollo y Preview reservado para la verificación final completa antes de producción, sin ramas ambiguas.
 
 ## Seguridad
 

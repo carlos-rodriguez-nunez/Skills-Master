@@ -33,8 +33,8 @@ Add this skill to a project when needed. It describes a procedure; installation 
 
 Record for DEV, Preview and production: project, server, database, application role, migration role if any, secret reference, volume, web origin and permitted effects. Do not include secret values.
 
-- DEV has its own database, users and passwords. It keeps fictional functional seeds to test the working branch.
-- Preview has its own database, users and passwords. It uses its own fictional seeds when needed and stays protected from public access. Payments use test mode, never live.
+- DEV has its own database, users and passwords. It keeps fictional functional seeds to test the working branch. For Ideavo projects, use the existing development database or provision an isolated one when needed, and perform all iterative verification there.
+- Preview has its own database, users and passwords. It uses its own fictional seeds when needed and stays protected from public access. For Ideavo projects, reserve it for the complete final verification of the candidate before production, not iterative testing. Payments use test mode, never live.
 - Production contains real data, without test seeds or DEV access.
 - Do not share credentials, cookies, sessions, signing keys or access across environments. A name containing `dev` does not prove isolation.
 
@@ -74,6 +74,8 @@ Require an explicit DEV identity, an explicit autologin flag and verified DEV de
 In Preview and production the selector is absent and the endpoint issues no sessions, even if DEV flags are copied or the route is called directly. Add build or deployment gates for incompatible configuration; hiding UI does not remove a route. Document removal and safe reconnection after sandbox recreation.
 
 ### 5. Test and deliver by gates
+
+For Ideavo projects, first complete all iterative verification and acceptance cases in development, using the existing database or a provisioned isolated development database as needed. Once the complete candidate passes those gates, use Preview only for one complete final verification before production; do not run iterative test cycles there.
 
 Keep evidence of SHA, destination, role and result without secrets. Verify at least:
 
