@@ -1,17 +1,17 @@
 # Desarrollo IDEAVO - OpenCode
 
-## Fases, sprints y promoción por lotes (revisión 2026-11-18)
+## Fases, sprints y promoción por lotes (revisión 2026-12-19)
 
-Esta sección sustituye cualquier pauta de este documento que permita cerrar con un smoke parcial, publicar cada fase por separado o promover sin la autorización vigente del propietario. No cambia la plataforma de CI, las ramas reales ni las autorizaciones del proyecto.
+Esta sección sustituye cualquier pauta de este documento que permita cerrar con un smoke parcial, probar hitos de forma iterativa en Preview, publicar cada fase por separado o promover sin la autorización vigente del propietario. No cambia la plataforma de CI, las ramas reales ni las autorizaciones del proyecto.
 
 - Mantén un plan vivo por fases y sprints con dependencias, alcance, PRs y criterios de aceptación. Cada hito debe terminarse y validarse antes de cerrarlo; no cuentes PRs ni commits como funciones entregadas.
 - Desarrolla en Ideavo conforme al flujo de ramas aprobado del proyecto. Conserva la sesión y el modelo elegidos. Los cambios documentales no autorizan tocar entornos, datos ni CI.
-- Cada hito pasa obligatoriamente por Preview. El 100% significa que TODOS los casos de aceptación definidos para su alcance se han ejecutado y pasan sobre el candidato identificado por SHA exacto. No significa cobertura universal ni ausencia demostrable de cualquier bug.
+- En proyectos trabajados con Ideavo, completa toda la verificación iterativa en desarrollo. Usa la base de datos de desarrollo existente o aprovisiona una aislada cuando haga falta. El 100% significa que TODOS los casos de aceptación definidos para cada hito se han ejecutado y pasan sobre el candidato identificado por SHA exacto en desarrollo. Preview se usa solo para la verificación final completa del candidato ya probado, antes de producción. Esto no significa cobertura universal ni ausencia demostrable de cualquier bug.
 - La matriz incluye flujos completos, roles y permisos, estados de error, regresiones y, cuando corresponda, varios usuarios, persistencia e integraciones reales de prueba. CI verde, tests con dobles y smokes parciales son evidencias distintas y no sustituyen esa aceptación. El agente ejecuta las pruebas, no se las encarga al propietario.
-- Registra por caso resultado, entorno, SHA, fecha y evidencia. Un caso pendiente, fallido o bloqueado impide cerrar el hito como probado. Corrige en desarrollo y repite los casos afectados y sus regresiones en Preview.
-- Agrupa una cantidad considerable de PRs terminadas en un lote funcional coherente por dependencias, valor y riesgo, sin inventar un número mínimo. Valida también el conjunto integrado en Preview; la suma de pruebas de PRs aisladas no certifica el lote.
-- Antes de producción, fija PRs, SHA y alcance del lote, comprueba CI del candidato, aceptación completa de Preview, copia restaurable y rollback ensayado. Obtén la autorización de promoción exigida para esa versión y entorno. Nunca saltes Preview ni interpretes esta guía como permiso para mergear o desplegar.
-- Informa separando código escrito, pruebas locales, CI, aceptación de Preview y producción. Actualiza el plan con lo entregado y lo pendiente, sin porcentajes no medidos. Tras una promoción autorizada, solo verificación operativa mínima en producción, nunca QA funcional allí.
+- Registra por caso resultado, entorno, SHA, fecha y evidencia. Un caso pendiente, fallido o bloqueado impide cerrar el hito como probado. Corrige en desarrollo y repite allí los casos afectados y sus regresiones. No uses Preview para pruebas iterativas; úsalo solo cuando esté listo el candidato completo para su verificación final. Si falla, vuelve a desarrollo y prepara un nuevo candidato completo antes del siguiente pase final.
+- Agrupa una cantidad considerable de PRs terminadas en un lote funcional coherente por dependencias, valor y riesgo, sin inventar un número mínimo. Valida también el conjunto integrado en desarrollo; la suma de pruebas de PRs aisladas no certifica el lote. Tras completar allí toda la verificación, usa Preview para la comprobación final del lote antes de producción.
+- Antes de producción, fija PRs, SHA y alcance del lote, comprueba CI del candidato, verificación final completa de Preview, copia restaurable y rollback ensayado. Obtén la autorización de promoción exigida para esa versión y entorno. Nunca saltes Preview ni interpretes esta guía como permiso para mergear o desplegar.
+- Informa separando código escrito, verificación en desarrollo, CI, aceptación final de Preview y producción. Actualiza el plan con lo entregado y lo pendiente, sin porcentajes no medidos. Tras una promoción autorizada, solo verificación operativa mínima en producción, nunca QA funcional allí.
 
 ### Carga en todos los proyectos
 
@@ -72,14 +72,14 @@ Estos MCP son dependencias del entorno, no una autorización implícita para act
 8. Para probar integración en desarrollo usa persistencia real aislada y datos semilla ficticios funcionales. Los mocks, stubs y fixtures se reservan a pruebas unitarias aisladas y no sustituyen funciones del producto. Configura solo las variables necesarias para dependencias reales con secretos DEV propios, nunca de producción.
 9. Para bases de datos detecta el ORM existente, conserva datos, usa migraciones compatibles, prueba en una base aislada y nunca ejecutes SQL destructivo de forma autónoma.
 10. Para autenticación protege endpoints y recursos, aplica autorización por operación y prueba usuario anónimo, normal, administrador y roles especiales.
-11. Para integraciones externas usa sandbox o Preview, permisos mínimos, idempotencia, backoff, timeouts y límites; no ejecutes operaciones reales sin aprobación.
+11. Para integraciones externas, usa sandbox, idempotencia, backoff, timeouts y límites con permisos mínimos durante desarrollo; reserva Preview para la verificación final completa del candidato con la configuración de test autorizada. No ejecutes operaciones reales sin aprobación.
 12. Clasifica la validación por riesgo: N1 documentación/estilos; N2 UI o lógica; N3 APIs, auth, storage o integraciones; N4 migraciones, pagos, seguridad crítica o producción.
 13. Ejecuta como mínimo `typecheck -> tests afectados -> lint focalizado -> diff check`. En N3/N4 añade build, integración, E2E, preflight y smoke remoto de solo lectura.
 14. No afirmes resultados no observados. Marca cada conclusión como `Confirmado`, `Inferido` o `Pendiente`.
 15. Respeta Git: no hagas commit ni push salvo petición o runbook; no hagas amend salvo autorización; nunca hagas force push a ramas protegidas.
 16. Tras un despliegue confirma SHA, estado `READY`, aliases, build logs, errores runtime, rutas críticas y smoke tests seguros. Distingue errores históricos de errores nuevos.
 17. Si se interrumpe la tarea, deja rama, SHA, PR o deployment, checks completados y pendientes, bloqueo, última operación y siguiente acción exacta.
-18. Antes de responder revisa implementación, validaciones, diff y estado Git; cita rutas concretas y separa lo local, CI, Preview y producción.
+18. Antes de responder revisa implementación, validaciones, diff y estado Git; cita rutas concretas y separa desarrollo, CI, verificación final de Preview y producción.
 
 ### Planificación autónoma y atención humana
 
@@ -112,10 +112,10 @@ IDEAVO puede ejecutar un `autocomment` al terminar la respuesta y comentar, subi
 ### Modelo de ramas y entornos
 
 - Detecta la rama de integración real (`main` o `master`) y sus protecciones; no la renombres ni cambies el default. Trabaja en una rama por cambio y abre PR hacia esa integración. Nunca desarrolles ni autocommitees directamente en integración, `preview` o `production`. Antes de enviar un prompt en Ideavo, verifica rama activa, SHA local/remoto, árbol limpio y divergencia; si no puedes impedir un autocommit en una rama protegida, detente sin enviar el prompt.
-- Flujo: rama de trabajo -> PR aceptado hacia integración (`main`/`master`) -> candidato autorizado en `preview` -> aprobación de promoción a `production`. Cada entorno tiene base, secretos y volúmenes separados. El desarrollo ocurre en Ideavo; el servidor aloja Preview y Production. Preview existe para validar la promoción, no como entorno permanente.
+- Flujo: rama de trabajo -> PR aceptado hacia integración (`main`/`master`) -> candidato con toda la verificación completada en desarrollo -> verificación final completa en `preview` -> aprobación de promoción a `production`. Cada entorno tiene base, secretos y volúmenes separados. El desarrollo ocurre en Ideavo; el servidor aloja Preview y Production. Preview se reserva para la verificación final, no para pruebas iterativas.
 - Publica cambios solo en la rama autorizada. Cada PR queda abierto sin fusionar hasta el OK numerado del propietario para ese PR; la promoción a cada entorno requiere su aprobación propia. Un OK documental no autoriza pipelines, migraciones, despliegues ni cambios de topología.
 - Antes de mutar Preview o Production: backup en destino S3 (Backblaze B2) con evidencia de restauración ensayada. Una respuesta 200 o una tarea encolada no demuestran que el backup sea restaurable.
-- Las migraciones se diseñan y prueban siempre en desarrollo con bases aisladas. Preview valida la promoción del candidato ya ensayado; producción no es un entorno de pruebas. Las comprobaciones las ejecuta el agente, no el usuario.
+- Las migraciones se diseñan y prueban siempre en desarrollo con la base existente o una base aislada aprovisionada cuando haga falta. Preview valida únicamente el candidato completo en el pase final antes de producción; no es un entorno de pruebas iterativas. Producción no es un entorno de pruebas. Las comprobaciones las ejecuta el agente, no el usuario.
 
 ### CI/CD y despliegues
 
@@ -131,7 +131,7 @@ IDEAVO puede ejecutar un `autocomment` al terminar la respuesta y comentar, subi
 Anotación crítica: cualquier prueba de migración, test, gate o validación ejecutada vía CI/CD debe ejecutarse siempre en un entorno externo aislado (runner de OpenShip Actions o Docker en Dokploy), habitualmente conectado mediante MCP.
 
 - En desarrollo, ninguna prueba de migración ni ejecución de CI/CD se hace directamente desde Vercel, Neon ni cualquier otro cómputo exterior. Siempre se enruta al entorno aislado de OpenShip Actions o Dokploy.
-- En Preview, aunque la base de datos esté en un proveedor externo, las pruebas, migraciones y gates se ejecutan en un entorno aislado (OpenShip Actions o Dokploy) contra una copia o rama de datos desechable; nunca contra el servicio que sirve el tráfico.
+- En Preview, aunque la base de datos esté en un proveedor externo, ejecuta solo la verificación final completa del candidato ya probado en desarrollo, en un entorno aislado (OpenShip Actions o Dokploy) y contra una copia o rama de datos desechable; no uses Preview para probar, descubrir o reparar cambios de forma iterativa ni ejecutes tests contra el servicio que sirve tráfico.
 - Las migraciones entre entornos, las pruebas de gates y las verificaciones de despliegue también se aíslan en OpenShip Actions o Dokploy antes de tocar el entorno de destino.
 - La finalidad es ahorrar cómputo de proveedores externos (Neon, Vercel u otros operadores de despliegue): su cómputo queda reservado para servir tráfico real autorizado, no para ejecutar pruebas.
 - Gestiona este enrutamiento de forma automática según el workflow activo: detecta la fase actual (desarrollo, Preview, producción) y dirige cada prueba al entorno aislado de OpenShip Actions o Dokploy sin pedir confirmación rutinaria. Solo pregunta si ninguno de los dos está disponible o el workflow no permite el aislamiento.
@@ -153,7 +153,7 @@ Anotación crítica: cualquier prueba de migración, test, gate o validación ej
 - Por defecto, cada entorno usa PostgreSQL propio en el servidor del proyecto (Atlas o Dokploy), con base y credenciales separadas para desarrollo, preview y production.
 - Neon solo se usa como persistencia por decisión expresa del usuario; en ese caso crea y mantén las ramas `dev`, `preview` y `production` en la región disponible más próxima a Europa, dejando registrada la región elegida.
 - Aísla credenciales, datos de prueba y migraciones por entorno; nunca uses datos de producción para desarrollo, Preview o tests.
-- El entorno de desarrollo sirve para desarrollo y pruebas locales integradas; `preview` solo después de la aceptación del PR; `production` queda reservado para producción y sus migraciones aprobadas.
+- Antes de producción, completa el desarrollo y todos sus gates con la base existente o aislada aprovisionada que haga falta. `preview` recibe el candidato solo para su verificación final completa; `production` queda reservado para producción y sus migraciones aprobadas.
 - Antes de crear bases o aplicar migraciones remotas, comprueba el proyecto, la región, el propietario, el nombre de la base y el origen. No borres ni reinicies bases sin autorización explícita.
 
 ### Variables de entorno
@@ -179,7 +179,7 @@ Cuando el proyecto tenga login con roles, implementa autologin por rol SOLO para
 - Imposible en preview/production: el código comprueba el entorno en tiempo de ejecución y aborta el arranque si el flag aparece fuera de desarrollo; el flag nunca se define en las variables de Preview/Production; añade una guarda de build o CI que falle si el código de autologin queda incluido en un build de preview o production.
 - Solo las cuentas de rol estructurales de la seed de desarrollo (una por rol relevante, creadas por el CRUD); nunca credenciales ni datos de usuarios reales.
 - Ofrece un selector de rol visible únicamente en desarrollo para cambiar de rol al probar.
-- Añade una prueba de regresión que verifique que en preview/production el autologin está ausente y que las rutas protegidas exigen autenticación real.
+- Añade regresiones que comprueben en desarrollo, con los perfiles de build correspondientes, que el autologin está ausente en Preview/producción y que las rutas protegidas exigen autenticación real. Confirma su ausencia en Preview durante el pase final completo.
 - Nunca expongas el autologin en rutas públicas ni lo uses para saltarte la autorización por operación fuera de desarrollo.
 
 ### Datos semilla funcionales por entorno
@@ -199,12 +199,12 @@ Cuando el proyecto tenga login con roles, implementa autologin por rol SOLO para
 
 - Los comandos indicados por el repositorio se ejecutan con su gestor de paquetes y el resultado se registra.
 - Las pruebas cubren rutas felices, entradas inválidas, permisos y errores relevantes al riesgo.
-- Las migraciones se aplican desde cero en un entorno aislado y no usan datos de producción.
-- Las superficies remotas se comprueban con smoke tests read-only; no se inventan métricas, logs, tests ni deployments.
+- Las migraciones se aplican desde cero en desarrollo con una base aislada o aprovisionada para ese propósito y nunca usan datos de producción.
+- Las superficies remotas se comprueban con smoke tests de solo lectura como parte de la verificación final completa de Preview; no inventes métricas, logs, tests ni deployments.
 - El diff no contiene secretos, tokens, PII ni cambios ajenos; `git diff --check` pasa cuando corresponde.
 - El criterio de terminado y todo bloqueo externo quedan documentados.
 - La validación de CI/CD se ejecuta en OpenShip Actions o Dokploy y no consume cómputo de pago de GitHub Actions, Neon o Vercel.
-- Toda prueba de migración, gate o validación se ejecutó en el entorno aislado (OpenShip Actions o Dokploy), incluso en Preview y con base de datos externa.
+- Todo gate iterativo de migración, funcionalidad y validación se completa en desarrollo, en el entorno aislado (OpenShip Actions o Dokploy), incluso con base de datos externa. Preview solo recibe el candidato completo para su verificación final.
 - Los despliegues de Preview y de ramas no se ejecutan automáticamente; existe aceptación del PR registrada antes de ejecutarlos.
 - Cada entorno tiene su base y credenciales separadas (desarrollo, preview, production); Neon solo si se decidió expresamente.
 - El autologin por rol requiere DEV explícito, flag, destino acreditado y perímetro privado; está ausente en Preview/producción incluso con flags DEV copiados. Pasan pruebas de API directa, CSRF, origen, roles y cuentas ajenas.
