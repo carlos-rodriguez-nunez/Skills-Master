@@ -1,14 +1,14 @@
 schemaVersion: 1
 id: proceso-estandar-desarrollo-ideavo
-version: 0.1.0
+version: 0.1.1
 status: experimental
 category: management-quality
 name:
   es: Proceso estándar de desarrollo con Ideavo
   en: Standard development process with Ideavo
 summary:
-  es: Estándar vigente para ejecutar proyectos con Ideavo por fases y bloques, con CI propio, QA real en preview y ventanas de producción gobernadas.
-  en: Current standard for running projects with Ideavo in phases and blocks, with own CI, real preview QA, and governed production windows.
+  es: "Estándar para proyectos Ideavo por fases y lotes: verificación iterativa en desarrollo y un pase final completo en Preview antes de producción, con CI y ventanas gobernadas."
+  en: "Standard for Ideavo projects by phases and batches: iterative verification in development and one complete final Preview pass before production, with governed CI and release windows."
 tags:
   - ideavo
   - software-development
@@ -41,8 +41,8 @@ inputs:
     - Phased project plan, repository with master/preview/production branches, own CI on Atlas/Dokploy, and owner-approved autonomy limits.
 outputs:
   es:
-    - Fases entregadas en producción con PRs mergeados por el operador, CI verde, QA de preview, ventanas documentadas y cierre con evidencia.
+    - Fases probadas en desarrollo y agrupadas por lotes, con PRs mergeados por el operador, CI verde, verificación final en Preview, ventanas documentadas y cierre con evidencia.
   en:
-    - Phases delivered to production with operator-merged PRs, green CI, preview QA, documented windows, and evidenced closeout.
+    - Milestones tested in development and grouped into batches, with operator-merged PRs, green CI, final Preview verification, documented windows, and evidenced closeout.
 dependencies: []
-lastReviewed: 2026-11-15
+lastReviewed: 2026-12-19
