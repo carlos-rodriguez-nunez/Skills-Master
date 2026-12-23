@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "en",
-  "generatedAt": "2026-12-13T00:00:00.000Z",
+  "generatedAt": "2026-12-23T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -480,6 +480,22 @@
             "plan-build"
           ],
           "source": "../../skills/ide-instructions/ideavo-modelos-por-fase/locales/en/SKILL.md"
+        },
+        {
+          "id": "ideavo-modo-de-trabajo",
+          "name": "Working Mode in Ideavo",
+          "summary": "How to split work into tasks and blocks inside Ideavo, keep the session alive, compact at the limit, recover the sandbox, and verify before pushing to desarrollo.",
+          "version": "0.1.0",
+          "status": "experimental",
+          "riskLevel": "medium",
+          "tags": [
+            "ideavo",
+            "sesiones",
+            "tareas",
+            "ramas",
+            "verificacion"
+          ],
+          "source": "../../skills/ide-instructions/ideavo-modo-de-trabajo/locales/en/SKILL.md"
         }
       ]
     }

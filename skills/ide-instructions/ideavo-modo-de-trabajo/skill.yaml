@@ -1,0 +1,41 @@
+schemaVersion: 1
+id: ideavo-modo-de-trabajo
+version: 0.1.0
+status: experimental
+category: ide-instructions
+name:
+  es: Modo de trabajo en Ideavo
+  en: Working Mode in Ideavo
+summary:
+  es: Cómo repartir el trabajo en tareas y bloques dentro de Ideavo, mantener la sesión viva, compactar al límite, recuperar el sandbox y verificar antes de subir a desarrollo.
+  en: How to split work into tasks and blocks inside Ideavo, keep the session alive, compact at the limit, recover the sandbox, and verify before pushing to desarrollo.
+tags:
+  - ideavo
+  - sesiones
+  - tareas
+  - ramas
+  - verificacion
+maintainers:
+  - community
+license: Apache-2.0
+locales:
+  - es
+  - en
+compatibility:
+  - universal
+capabilities:
+  - files
+  - shell
+riskLevel: medium
+inputs:
+  es:
+    - Repositorio y rama de trabajo, estado de la sesión de Ideavo y autoridad del propietario para promocionar.
+  en:
+    - Repository and working branch, Ideavo session state, and owner authority to promote.
+outputs:
+  es:
+    - Bloques cerrados y verificados en la rama de trabajo, con integración documentada y promoción autorizada por entrega.
+  en:
+    - Blocks closed and verified on the working branch, with documented integration and authorized promotion per release.
+dependencies: []
+lastReviewed: 2026-12-23
