@@ -36,6 +36,44 @@ Fijar cómo se trabaja dentro de Ideavo para que el trabajo no se pierda, no se 
 8. Push solo a la rama de desarrollo, salvo orden expresa del propietario. Los pull request quedan abiertos y sin fusionar hasta que él lo pida. Producción no se toca sin su OK expreso, con copia previa y vuelta atrás escrita. Ideavo hace autocommit al cerrar sesión y puede empujar a la rama por defecto: comprobar la rama antes de empezar y después de cerrar.
 9. Avisos. Al cerrar un bloque: qué se hizo, qué se verificó y qué queda. Cuando algo bloquea: síntoma exacto, lo intentado y la decisión que hace falta. No se avisa de cada paso intermedio.
 
+## Tareas, borradores y Kanban
+
+El proyecto tiene un tablero con cuatro columnas —Borrador, Activas, Listas y Completadas— y un botón de añadir tarea. Una tarea es un bloque de trabajo con su propio sandbox y su propia rama.
+
+- **Cada bloque con sustancia se abre como tarea**, nombrada por el resultado («Buscador global en cabecera»), no por la actividad («arreglos de menú»).
+- **Los arreglos de CI y las correcciones rápidas van directos a la rama de desarrollo**, sin tarea: abrir una tarea para cada arreglo pequeño frena sin ganar nada.
+- Una tarea, un bloque. No se mezclan dos bloques en la misma tarea.
+- La tarea se cierra cuando el bloque está verificado, y al cerrar se anota qué se hizo, qué se verificó y qué queda abierto. Si el trabajo ya estaba hecho, se cierra como Completada; no se borra, porque el borrado no deja rastro.
+
+## Paralelismo
+
+Cada tarea levanta su propio sandbox, y ahí está el límite real: la creación de sesión se atasca cuando hay varias a la vez y el sandbox se queda sin recursos con un bloque pesado.
+
+- **Máximo dos tareas pesadas en paralelo.** No lo limita el número de tarjetas del tablero, lo limita la capacidad del sandbox.
+- **Arrancar cada bloque desde la punta de la rama de desarrollo**, no desde donde estaba ayer.
+- **Bloques cortos** y **separados por directorio**: dos tareas tocando el mismo fichero es un conflicto garantizado.
+- **Regenerar los ficheros generados** (catálogos i18n, tipos derivados, artefactos de build) en vez de fusionarlos.
+- **Una sola sesión viva por repositorio y área.**
+- **Pausar Ideavo durante una promoción**, para que no entren commits a mitad.
+
+### Lo que va siempre en serie
+
+- **Esquema y migraciones.** Comparten una única secuencia y un único diario; dos ramas que creen migraciones a la vez chocan en el número y en el diario. Una tarea propia, un bloque cada vez.
+- **Los ficheros generados compartidos.**
+- **El corte y la promoción.**
+
+## Hasta dónde llega el ciclo dentro de Ideavo
+
+**Dentro de Ideavo:** implementación, pruebas, verificación (suite completa y tipos en verde), commit y push a la rama del bloque, y abrir el pull request con su evidencia.
+
+**Al empujar, GitHub dispara por su cuenta los workflows que corren en push.** Ideavo no ejecuta Actions: el push es el disparador.
+
+**En GitHub, con persona delante:** la revisión, la fusión con squash a la rama estable, el corte de release y las migraciones certificadas. Las ramas protegidas y los entornos piden aprobación humana, y así debe quedar.
+
+**El despliegue, fuera de Ideavo:** GESCODI por el panel de Atlas, con copia previa y vuelta atrás escrita; SOS.ong por GitHub Actions a Azure Container Apps, con imagen por digest, certificación de base de datos en Neon y snapshot previo.
+
+**Producción nunca desde Ideavo.** El sandbox no tiene las credenciales de producción y no debe tenerlas.
+
 ## Validación
 
 - Cada bloque cerrado tiene su verificación registrada, con el resultado de la suite y de los tipos.
