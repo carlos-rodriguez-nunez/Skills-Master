@@ -45,4 +45,4 @@ outputs:
   en:
     - Phases delivered to production with operator-merged PRs, green CI, preview QA, documented windows, and evidenced closeout.
 dependencies: []
-lastReviewed: 2026-11-15
+lastReviewed: 2026-12-28
