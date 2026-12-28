@@ -37,4 +37,4 @@ outputs:
   en:
     - Documented promotion flow verified per version, with branch status and gate evidence.
 dependencies: []
-lastReviewed: 2026-11-24
+lastReviewed: 2026-12-28

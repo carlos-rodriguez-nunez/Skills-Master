@@ -14,6 +14,16 @@ Keep a predictable branch flow: the Ideavo sandbox loads the working branch `des
 - `master` is not a mandatory step of this chain. If it exists, keep it; do not overwrite or delete it without explicit approval.
 - If `desarrollo` does not exist, identify the current base (`main`, `master` or another branch) and prepare its creation from the agreed SHA, only with authority to change branches. Do not assume `master` contains all current work.
 
+## Circuit autonomy
+
+The circuit does not wait for the owner on every round: the only stop that needs their authorization is promotion to `production`.
+
+- Work is implemented and tested in `desarrollo` until the scope is finished; nothing is promoted half-done.
+- When promotion to `preview` is due under the project's current rule, it is tested there on the candidate's exact SHA.
+- If a failure appears in Preview, it is fixed back in `desarrollo`, the test is repeated and it is promoted again through the same path, without waiting for an answer. The owner receives the report of what failed, what was fixed and on which SHA, and work continues.
+- If a Preview failure needs an owner decision (scope, expected behaviour, cost or permissions), ask only about that decision and continue with everything that does not depend on it.
+- `production` is never touched without their authorization for that version and scope.
+
 ## Check before promoting
 
 - Configured branch, deployed SHA and last deployment of each environment, read live in Atlas.
