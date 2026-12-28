@@ -14,6 +14,16 @@ Mantener un flujo de ramas predecible: el sandbox de Ideavo carga la rama de tra
 - `master` no es un paso obligatorio de esta cadena. Si existe, se conserva; no se sobrescribe ni se borra sin OK explícito.
 - Si `desarrollo` no existe, identifica la base vigente (`main`, `master` u otra) y prepara su creación desde el SHA acordado, solo con autoridad para cambiar ramas. No asumir que `master` contiene todo el trabajo.
 
+## Autonomía del circuito
+
+El circuito no espera al propietario en cada vuelta: la única parada que necesita su autorización es la promoción a `production`.
+
+- Se implementa y se prueba en `desarrollo` hasta que el alcance esté terminado; no se promociona trabajo a medias.
+- Cuando toca promocionar a `preview` según la regla vigente del proyecto, se prueba allí sobre el SHA exacto del candidato.
+- Si aparece un fallo en Preview, se corrige volviendo a `desarrollo`, se repite la prueba y se promociona otra vez por el mismo circuito, sin esperar respuesta. El propietario recibe el informe de qué falló, qué se corrigió y en qué SHA, y el trabajo continúa.
+- Si el fallo de Preview necesita una decisión del propietario (alcance, comportamiento esperado, coste o permisos), se le pregunta solo por esa decisión y se sigue con lo que no dependa de ella.
+- `production` no se toca sin su autorización para esa versión y ese alcance.
+
 ## Comprobar antes de promover
 
 - Rama configurada, SHA desplegado y último deploy de cada entorno, en vivo en Atlas.
