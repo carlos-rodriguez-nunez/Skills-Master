@@ -1,0 +1,51 @@
+schemaVersion: 1
+id: paso-a-produccion-ideavo
+version: 0.1.0
+status: experimental
+category: management-quality
+name:
+  es: Paso a producción desde Ideavo
+  en: Going to production from Ideavo
+summary:
+  es: Cierra el paso a producción de una versión de Ideavo en tres fases ordenadas -verificación, pruebas rutinarias en producción y configuración de las funciones y opciones nuevas-, con evidencia y sin datos ni credenciales de prueba en producción.
+  en: Closes the transition of an Ideavo version to production in three ordered phases -verification, routine checks in production, and configuration of the new features and options-, with evidence and no test data or credentials in production.
+tags:
+  - ideavo
+  - produccion
+  - release-management
+  - verificacion
+  - configuracion
+  - operaciones
+maintainers:
+  - community
+license: Apache-2.0
+locales:
+  - es
+  - en
+compatibility:
+  - universal
+  - claude-code
+  - openai-codex
+capabilities:
+  - files
+  - shell
+  - network
+  - browser
+  - database
+  - cloud
+  - credentials
+  - human-approval
+riskLevel: high
+inputs:
+  es:
+    - Versión, lote de PRs y SHA candidato autorizado, verificación completa en Preview con evidencia, copia de seguridad restaurable y plan de reversión, e inventario de funciones y opciones nuevas que configurar en producción.
+  en:
+    - Authorized version, PR batch and candidate SHA, complete Preview verification with evidence, restorable backup and rollback plan, and an inventory of the new features and options to configure in production.
+outputs:
+  es:
+    - Producción con la versión autorizada comprobada, las funciones y opciones nuevas configuradas y verificadas, y el runbook y el plan vivo actualizados con evidencia por fase.
+  en:
+    - Production running the authorized version and checked, the new features and options configured and verified, and the runbook and living plan updated with evidence per phase.
+dependencies:
+  - proceso-estandar-desarrollo-ideavo
+lastReviewed: 2026-12-31
