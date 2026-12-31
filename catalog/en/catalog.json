@@ -26,7 +26,7 @@
           "id": "desarrollo-ideavo-opencode",
           "name": "IDEAVO Development - OpenCode",
           "summary": "General workflow for safe, verifiable, and governed development with IDEAVO in OpenCode.",
-          "version": "0.4.1",
+          "version": "0.4.2",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -41,8 +41,8 @@
         {
           "id": "isolated-environments-functional-seeds",
           "name": "Isolated environments, functional seeds and DEV autologin",
-          "summary": "Prepare persisted fictional data that exercises real functions, separate development, Preview and production, and verify role access only in DEV.",
-          "version": "0.1.0",
+          "summary": "Separate DEV, Preview and production, keep functional seeds, and for Ideavo verify iteratively in development while reserving Preview for the complete final pass.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -218,7 +218,7 @@
           "id": "openship-project-environments",
           "name": "OpenShip Project and Environment Deployment",
           "summary": "Operate OpenShip projects with Production and Preview, persistent services, PostgreSQL migrations, verifiable backups, promotion, and rollback.",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -345,8 +345,8 @@
         {
           "id": "proceso-estandar-desarrollo-ideavo",
           "name": "Standard development process with Ideavo",
-          "summary": "Current standard for running projects with Ideavo in phases and blocks, with own CI, real preview QA, and governed production windows.",
-          "version": "0.1.0",
+          "summary": "Standard for Ideavo projects by phases and batches: iterative verification in development and one complete final Preview pass before production, with governed CI and release windows.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -440,8 +440,8 @@
         {
           "id": "ideavo-flujo-ramas",
           "name": "Branch Flow in Ideavo",
-          "summary": "Branch flow desarrollo, preview and production in Ideavo projects, including disjoint-history branches.",
-          "version": "0.1.0",
+          "summary": "Branch flow for desarrollo, preview and production in Ideavo, with verification in development and Preview reserved for the complete final pass.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "medium",
           "tags": [
@@ -456,7 +456,7 @@
           "id": "ideavo-instructions-setup",
           "name": "Ideavo Instructions Setup",
           "summary": "Create the Ideavo instructions file with project context, conventions, and boundaries.",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "low",
           "tags": [
