@@ -18,7 +18,9 @@ Test every change in full, not only the fixed point: what changed, its effects o
 
 ### Loading in every project
 
-The project startup file (AGENTS.md or Ideavo's native equivalent) must link proceso-estandar-desarrollo-ideavo, desarrollo-ideavo-opencode and ideavo-instructions-setup from a reviewed Skills-Master SHA. Record version, paths and evidence of reading at startup. A catalog link, old copy or open PR does not prove effective loading. Maintain a project inventory with actual branch, pin, startup path and status: proposed, merged or loading verified. Check drift and conflicts before updating the pin; preserve the owner's project-specific limits.
+The project startup file (AGENTS.md or Ideavo's native equivalent) must link proceso-estandar-desarrollo-ideavo, desarrollo-ideavo-opencode, ideavo-instructions-setup and paso-a-produccion-ideavo from a reviewed Skills-Master SHA. Record version, paths and evidence of reading at startup. A catalog link, old copy or open PR does not prove effective loading. Maintain a project inventory with actual branch, pin, startup path and status: proposed, merged or loading verified. Check drift and conflicts before updating the pin; preserve the owner's project-specific limits.
+
+The production transition follows paso-a-produccion-ideavo in its order: verification, routine checks in production, and configuration of the new features and options. The project's living plan keeps that section with its state and evidence.
 
 
 
