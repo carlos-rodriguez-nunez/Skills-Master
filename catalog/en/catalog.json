@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "en",
-  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -342,6 +342,23 @@
       "title": "Management and Quality",
       "description": "Discovery, requirements, estimation, QA, delivery, and continuous improvement.",
       "skills": [
+        {
+          "id": "paso-a-produccion-ideavo",
+          "name": "Going to production from Ideavo",
+          "summary": "Closes the transition of an Ideavo version to production in three ordered phases -verification, routine checks in production, and configuration of the new features and options-, with evidence and no test data or credentials in production.",
+          "version": "0.1.0",
+          "status": "experimental",
+          "riskLevel": "high",
+          "tags": [
+            "ideavo",
+            "produccion",
+            "release-management",
+            "verificacion",
+            "configuracion",
+            "operaciones"
+          ],
+          "source": "../../skills/management-quality/paso-a-produccion-ideavo/locales/en/SKILL.md"
+        },
         {
           "id": "proceso-estandar-desarrollo-ideavo",
           "name": "Standard development process with Ideavo",
