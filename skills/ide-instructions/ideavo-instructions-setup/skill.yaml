@@ -1,6 +1,6 @@
 schemaVersion: 1
 id: ideavo-instructions-setup
-version: 0.1.0
+version: 0.1.1
 status: experimental
 category: ide-instructions
 name:
@@ -44,4 +44,4 @@ outputs:
     - Versioned and verified Ideavo instructions file committed to the
       repository.
 dependencies: []
-lastReviewed: 2026-08-10
+lastReviewed: 2026-12-19

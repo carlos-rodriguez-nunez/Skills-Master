@@ -26,7 +26,7 @@
           "id": "desarrollo-ideavo-opencode",
           "name": "Desarrollo IDEAVO - OpenCode",
           "summary": "Flujo general de desarrollo seguro, verificable y gobernado para proyectos trabajados con IDEAVO en OpenCode.",
-          "version": "0.4.1",
+          "version": "0.4.2",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -41,8 +41,8 @@
         {
           "id": "isolated-environments-functional-seeds",
           "name": "Entornos aislados, semillas funcionales y autologin DEV",
-          "summary": "Preparar datos ficticios persistidos que ejercitan funciones reales, separar desarrollo, Preview y producción, y verificar acceso por rol solo en DEV.",
-          "version": "0.1.0",
+          "summary": "Separar DEV, Preview y producción, conservar semillas funcionales y, en Ideavo, verificar iterativamente en desarrollo y reservar Preview para el pase final completo.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -218,7 +218,7 @@
           "id": "openship-project-environments",
           "name": "Despliegue OpenShip por proyecto y entornos",
           "summary": "Operar proyectos OpenShip con Production y Preview, servicios persistentes, migraciones PostgreSQL, backups verificables, promoción y rollback.",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -345,8 +345,8 @@
         {
           "id": "proceso-estandar-desarrollo-ideavo",
           "name": "Proceso estándar de desarrollo con Ideavo",
-          "summary": "Estándar vigente para ejecutar proyectos con Ideavo por fases y bloques, con CI propio, QA real en preview y ventanas de producción gobernadas.",
-          "version": "0.1.0",
+          "summary": "Estándar para proyectos Ideavo por fases y lotes: verificación iterativa en desarrollo y un pase final completo en Preview antes de producción, con CI y ventanas gobernadas.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "high",
           "tags": [
@@ -440,8 +440,8 @@
         {
           "id": "ideavo-flujo-ramas",
           "name": "Flujo de ramas en Ideavo",
-          "summary": "Flujo de ramas desarrollo, preview y production en proyectos Ideavo, con tratamiento de ramas de historia disjunta.",
-          "version": "0.1.0",
+          "summary": "Flujo de ramas desarrollo, preview y production en Ideavo, con verificación en desarrollo y Preview reservado al pase final completo.",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "medium",
           "tags": [
@@ -456,7 +456,7 @@
           "id": "ideavo-instructions-setup",
           "name": "Configuración de instrucciones para Ideavo",
           "summary": "Crear el archivo de instrucciones de Ideavo con contexto, convenciones y límites del proyecto.",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "status": "experimental",
           "riskLevel": "low",
           "tags": [
