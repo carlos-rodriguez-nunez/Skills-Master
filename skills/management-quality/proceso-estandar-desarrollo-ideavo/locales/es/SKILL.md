@@ -18,7 +18,9 @@ Todo cambio se prueba completo, no solo el punto corregido: lo cambiado, sus efe
 
 ### Carga en todos los proyectos
 
-El archivo de arranque del proyecto (AGENTS.md o equivalente nativo de Ideavo) debe enlazar proceso-estandar-desarrollo-ideavo, desarrollo-ideavo-opencode e ideavo-instructions-setup desde un SHA revisado de Skills-Master. Registra versión, rutas y evidencia de lectura al inicio. Un enlace al catálogo, una copia antigua o un PR abierto no demuestran carga efectiva. Mantén inventario por proyecto con rama real, pin, ruta de arranque y estado: propuesto, fusionado o carga comprobada. Revisa deriva y conflictos antes de actualizar el pin; conserva los límites particulares del propietario.
+El archivo de arranque del proyecto (AGENTS.md o equivalente nativo de Ideavo) debe enlazar proceso-estandar-desarrollo-ideavo, desarrollo-ideavo-opencode, ideavo-instructions-setup y paso-a-produccion-ideavo desde un SHA revisado de Skills-Master. Registra versión, rutas y evidencia de lectura al inicio. Un enlace al catálogo, una copia antigua o un PR abierto no demuestran carga efectiva. Mantén inventario por proyecto con rama real, pin, ruta de arranque y estado: propuesto, fusionado o carga comprobada. Revisa deriva y conflictos antes de actualizar el pin; conserva los límites particulares del propietario.
+
+El paso a producción sigue paso-a-produccion-ideavo en su orden: verificación, pruebas rutinarias en producción y configuración de las funciones y opciones nuevas. El plan vivo del proyecto mantiene esa sección con su estado y su evidencia.
 
 
 
