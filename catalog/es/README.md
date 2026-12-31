@@ -55,6 +55,7 @@ Discovery, requisitos, estimación, QA, entregas y mejora continua.
 
 | Skill | ID | Resumen | Estado | Riesgo |
 | --- | --- | --- | --- | --- |
+| [Paso a producción desde Ideavo](../../skills/management-quality/paso-a-produccion-ideavo/locales/es/SKILL.md) | `paso-a-produccion-ideavo` | Cierra el paso a producción de una versión de Ideavo en tres fases ordenadas -verificación, pruebas rutinarias en producción y configuración de las funciones y opciones nuevas-, con evidencia y sin datos ni credenciales de prueba en producción. | experimental | high |
 | [Proceso estándar de desarrollo con Ideavo](../../skills/management-quality/proceso-estandar-desarrollo-ideavo/locales/es/SKILL.md) | `proceso-estandar-desarrollo-ideavo` | Estándar vigente para ejecutar proyectos con Ideavo por fases y bloques, con CI propio, QA real en preview y ventanas de producción gobernadas. | experimental | high |
 | [Discovery de proyecto](../../skills/management-quality/project-discovery/locales/es/SKILL.md) | `project-discovery` | Alinear problema, resultados, alcance, riesgos y plan de validación antes de ejecutar. | experimental | low |
 | [Revisión de preparación para release](../../skills/management-quality/release-readiness-review/locales/es/SKILL.md) | `release-readiness-review` | Decidir si una release puede avanzar mediante evidencia técnica, operativa y de negocio. | experimental | high |
