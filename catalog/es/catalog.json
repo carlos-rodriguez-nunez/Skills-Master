@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "locale": "es",
-  "generatedAt": "2026-12-23T00:00:00.000Z",
+  "generatedAt": "2026-12-31T00:00:00.000Z",
   "categories": [
     {
       "id": "web-development",
@@ -342,6 +342,23 @@
       "title": "Gestión y calidad",
       "description": "Discovery, requisitos, estimación, QA, entregas y mejora continua.",
       "skills": [
+        {
+          "id": "paso-a-produccion-ideavo",
+          "name": "Paso a producción desde Ideavo",
+          "summary": "Cierra el paso a producción de una versión de Ideavo en tres fases ordenadas -verificación, pruebas rutinarias en producción y configuración de las funciones y opciones nuevas-, con evidencia y sin datos ni credenciales de prueba en producción.",
+          "version": "0.1.0",
+          "status": "experimental",
+          "riskLevel": "high",
+          "tags": [
+            "ideavo",
+            "produccion",
+            "release-management",
+            "verificacion",
+            "configuracion",
+            "operaciones"
+          ],
+          "source": "../../skills/management-quality/paso-a-produccion-ideavo/locales/es/SKILL.md"
+        },
         {
           "id": "proceso-estandar-desarrollo-ideavo",
           "name": "Proceso estándar de desarrollo con Ideavo",
