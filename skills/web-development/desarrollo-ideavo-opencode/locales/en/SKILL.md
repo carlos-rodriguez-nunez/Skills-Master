@@ -1,17 +1,17 @@
 # IDEAVO Development - OpenCode
 
-## Phases, sprints and release batches (2026-11-18 revision)
+## Phases, sprints and release batches (2026-12-19 revision)
 
-This section replaces any guidance in this document that permits closure with a partial smoke test, shipping every phase separately, or promotion without the owner's current authorization. It does not change the project's CI platform, actual branches or permissions.
+This section replaces any guidance in this document that permits closure with a partial smoke test, iterative milestone testing in Preview, shipping every phase separately, or promotion without the owner's current authorization. It does not change the project's CI platform, actual branches or permissions.
 
 - Keep a living phase and sprint plan with dependencies, scope, PRs and acceptance criteria. Finish and validate each milestone before closing it; PR and commit counts are not delivered features.
 - Develop in Ideavo using the project's approved branch flow. Keep the selected session and model. Documentation changes do not authorize environment, data or CI changes.
-- Every milestone must pass Preview. 100% means ALL defined acceptance cases for its scope were executed and passed on the candidate identified by its exact SHA. It does not mean universal coverage or a guarantee that no bugs exist.
+- For projects worked in Ideavo, complete all iterative verification in development. Use the existing development database or provision an isolated development database when needed. 100% means ALL acceptance cases defined for each milestone were executed and passed on the exact-SHA candidate in development. Preview is used only for the complete final verification of the already-tested candidate, before production. This does not mean universal coverage or a guarantee that no bugs exist.
 - The matrix covers complete flows, roles and permissions, error states, regressions and, where relevant, multiple users, persistence and real test integrations. Green CI, test doubles and partial smokes are separate evidence, not substitutes for acceptance. The agent runs the tests rather than asking the owner to do them.
-- Record each case's result, environment, SHA, date and evidence. Pending, failed or blocked cases prevent claiming milestone acceptance. Fix in development and repeat affected cases and regressions in Preview.
-- Group a considerable number of completed PRs into a coherent release batch based on dependencies, value and risk, without inventing a minimum count. Validate the integrated batch in Preview too; isolated PR results do not certify their combination.
-- Before production, freeze the batch PRs, SHA and scope, verify candidate CI, complete Preview acceptance, a restorable backup and rehearsed rollback. Obtain the promotion authorization required for that version and environment. Never bypass Preview or treat this guide as permission to merge or deploy.
-- Report written code, local tests, CI, Preview acceptance and production separately. Update the plan with delivered and pending work, without unmeasured percentages. After an authorized promotion, perform only minimal operational verification in production, never functional QA there.
+- Record each case's result, environment, SHA, date and evidence. Pending, failed or blocked cases prevent claiming milestone acceptance. Fix in development and repeat affected cases and regressions there. Do not use Preview for iterative tests; use it only when the complete candidate is ready for final verification. If it fails, return to development and prepare a new complete candidate before the next final pass.
+- Group a considerable number of completed PRs into a coherent release batch based on dependencies, value and risk, without inventing a minimum count. Validate the integrated batch in development too; isolated PR results do not certify their combination. After all development verification is complete, use Preview for the batch's final check before production.
+- Before production, freeze the batch PRs, SHA and scope, verify candidate CI, complete final Preview verification, a restorable backup and rehearsed rollback. Obtain the promotion authorization required for that version and environment. Never bypass Preview or treat this guide as permission to merge or deploy.
+- Report written code, development verification, CI, final Preview acceptance and production separately. Update the plan with delivered and pending work, without unmeasured percentages. After an authorized promotion, perform only minimal operational verification in production, never functional QA there.
 
 ### Loading in every project
 
@@ -72,14 +72,14 @@ These MCPs are environment dependencies, not implicit authorization to act. Veri
 8. Test development integration with real isolated persistence and persisted fictional functional seeds. Mocks, stubs and fixtures belong to isolated unit tests and do not replace product functions. Configure only variables needed by real dependencies with DEV-owned secrets, never production values.
 9. For databases detect the existing ORM, preserve data, use compatible migrations, test in an isolated database, and never execute destructive SQL autonomously.
 10. For authentication protect endpoints and resources, authorize per operation, and test anonymous, normal, administrator, and special roles.
-11. For external integrations use sandbox or Preview, least-privilege access, idempotency, backoff, timeouts, and retry limits; do not run real operations without approval.
+11. For external integrations, use sandbox access, idempotency, backoff, timeouts, retry limits, and least privilege during development; reserve Preview for the candidate's complete final verification with authorized test settings. Do not run real operations without approval.
 12. Classify validation by risk: N1 documentation/styles; N2 UI or logic; N3 APIs, auth, storage, or integrations; N4 migrations, payments, critical security, or production.
 13. At minimum run `typecheck -> affected tests -> focused lint -> diff check`. For N3/N4 add build, integration, E2E, preflight, and read-only remote smoke tests.
 14. Never claim unobserved results. Mark every conclusion as `Confirmed`, `Inferred`, or `Pending`.
 15. Respect Git: do not commit or push unless requested or required by a runbook; do not amend without authorization; never force-push protected branches.
 16. After deployment confirm SHA, `READY` status, aliases, build logs, runtime errors, critical routes, and safe smoke tests. Distinguish historical errors from new ones.
 17. If interrupted, leave the branch, SHA, related PR or deployment, completed and pending checks, blocker, last operation, and exact next action.
-18. Before responding review implementation, validation, diff, and Git status; cite concrete paths and separate local, CI, Preview, and production evidence.
+18. Before responding review implementation, validation, diff, and Git status; cite concrete paths and separate development, CI, final Preview verification, and production evidence.
 
 ### Autonomous Planning and Human Attention
 
@@ -112,10 +112,10 @@ IDEAVO may run an `autocomment` when the response ends and comment, upload, or c
 ### Branch and Environment Model
 
 - Detect the actual integration branch (`main` or `master`) and its protections; do not rename it or change the default. Use one work branch per change and open a PR toward integration. Never develop or auto-commit directly on integration, `preview`, or `production`. Before sending an Ideavo prompt, verify the active branch, local/remote SHA, clean tree, and divergence; if an automatic commit on a protected branch cannot be prevented, stop without sending the prompt.
-- Flow: work branch -> accepted integration PR (`main`/`master`) -> authorized candidate in `preview` -> approved promotion to `production`. Each environment has separate databases, secrets, and volumes. Development happens in Ideavo; the server hosts Preview and Production. Preview validates promotion rather than acting as a permanent environment.
+- Flow: work branch -> accepted integration PR (`main`/`master`) -> candidate with all verification completed in development -> complete final verification in `preview` -> approved promotion to `production`. Each environment has separate databases, secrets, and volumes. Development happens in Ideavo; the server hosts Preview and Production. Reserve Preview for final verification, not iterative testing.
 - Publish changes only on the authorized work branch. Every PR remains open and unmerged until the owner gives a numbered OK for that PR; promotion to each environment needs its own approval. Documentation approval does not authorize pipelines, migrations, deployments, or topology changes.
 - Before mutating Preview or Production: a backup to an S3 destination (Backblaze B2) with restore-rehearsal evidence. A 200 response or a queued task does not prove the backup is restorable.
-- Migrations are always designed and tested in development with isolated databases. Preview validates promotion of the already rehearsed candidate; production is not a test environment. The agent runs the checks, not the user.
+- Migrations are always designed and tested in development using the existing database or an isolated database provisioned when needed. Preview validates only the complete candidate in the final pass before production; it is not an iterative test environment. Production is not a test environment. The agent runs the checks, not the user.
 
 ### CI/CD and Deployments
 
@@ -131,7 +131,7 @@ IDEAVO may run an `autocomment` when the response ends and comment, upload, or c
 Critical note: any migration test, test run, gate, or validation executed through CI/CD must always run in an isolated external environment (an OpenShip Actions runner or Docker on Dokploy), usually connected through MCP.
 
 - During development, no migration test or CI/CD run happens directly on Vercel, Neon, or any other external compute. Always route it to the isolated OpenShip Actions or Dokploy environment.
-- In Preview, even when the database lives on an external provider, tests, migrations, and gates run in an isolated environment (OpenShip Actions or Dokploy) against a disposable data copy or branch; never against the service serving traffic.
+- In Preview, even when the database lives on an external provider, run only the complete final verification of the candidate already tested in development, in an isolated environment (OpenShip Actions or Dokploy) against a disposable data copy or branch. Do not use Preview for iterative testing, discovery or fixes, or run tests against the traffic-serving service.
 - Cross-environment migrations, gate tests, and deployment verifications are also isolated in OpenShip Actions or Dokploy before touching the target environment.
 - The goal is to save external providers' compute (Neon, Vercel, or any other deployment operator): their compute is reserved for serving real authorized traffic, not for running tests.
 - Manage this routing automatically according to the active workflow: detect the current phase (development, Preview, production) and direct every test to the isolated OpenShip Actions or Dokploy environment without asking for routine confirmation. Only ask when neither is available or the workflow does not allow isolation.
@@ -153,7 +153,7 @@ Critical note: any migration test, test run, gate, or validation executed throug
 - By default, each environment uses its own PostgreSQL on the project's server (Atlas or Dokploy), with separate databases and credentials for development, preview, and production.
 - Neon is used as persistence only by explicit user decision; in that case, create and maintain `dev`, `preview`, and `production` branches in the available region closest to Europe, recording the chosen region.
 - Isolate credentials, test data, and migrations per environment; never use production data for development, Preview, or tests.
-- The development environment serves development and integrated local tests; `preview` is used only after PR acceptance; `production` is reserved for production and its approved migrations.
+- Before production, complete development and all its gates using the existing or provisioned isolated database as needed. `preview` receives the candidate only for its complete final verification; `production` is reserved for production and its approved migrations.
 - Before creating databases or applying remote migrations, verify the project, region, owner, database name, and source. Never delete or reset databases without explicit authorization.
 
 ### Environment Variables
@@ -179,7 +179,7 @@ When the project has role-based login, implement role autologin ONLY for the dev
 - Impossible in preview/production: the code checks the environment at runtime and aborts startup if the flag appears outside development; the flag is never defined in Preview/Production variables; add a build or CI guard that fails if autologin code is included in a preview or production build.
 - Only the structural role accounts from the development seed (one per relevant role, created through the CRUD); never real user credentials or data.
 - Offer a role switcher visible only in development to change roles while testing.
-- Add a regression test verifying that autologin is absent in preview/production and that protected routes require real authentication.
+- Add regression checks in development, using the corresponding build profiles, to verify autologin is absent in Preview/production and protected routes require real authentication. Confirm its absence in Preview during the complete final pass.
 - Never expose autologin on public routes or use it to bypass per-operation authorization outside development.
 
 ### Functional Seeds by Environment
@@ -199,12 +199,12 @@ When the project has role-based login, implement role autologin ONLY for the dev
 
 - Repository commands run with its package manager and their results are recorded.
 - Tests cover happy paths, invalid inputs, permissions, and risk-relevant failures.
-- Migrations apply from scratch in an isolated environment and never use production data.
-- Remote surfaces are checked with read-only smoke tests; metrics, logs, tests, and deployments are never invented.
+- Migrations apply from scratch in development using an isolated or provisioned database and never use production data.
+- Check remote surfaces with read-only smoke tests as part of Preview's complete final verification; never invent metrics, logs, tests or deployments.
 - The diff contains no secrets, tokens, PII, or unrelated changes; `git diff --check` passes when applicable.
 - The definition of done and every external blocker are documented.
 - CI/CD validation runs on OpenShip Actions or Dokploy and does not consume paid compute from GitHub Actions, Neon, or Vercel.
-- Every migration test, gate, or validation ran in the isolated environment (OpenShip Actions or Dokploy), even in Preview and with an external database.
+- Complete every iterative migration, feature and validation gate in development, in the isolated environment (OpenShip Actions or Dokploy), even with an external database. Preview receives the complete candidate only for final verification.
 - Preview and non-production branch deployments do not run automatically; recorded PR acceptance exists before execution.
 - Every environment has separate databases and credentials (development, preview, production); Neon is used only by explicit decision.
 - Role autologin requires explicit DEV, a flag, verified destination and private perimeter; it is absent in Preview/production even with copied DEV flags. Direct API, CSRF, origin, role and foreign-account tests pass.
