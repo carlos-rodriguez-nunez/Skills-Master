@@ -1,17 +1,17 @@
 # Ideavo Instructions Setup
 
-## Phases, sprints and release batches (2026-11-18 revision)
+## Phases, sprints and release batches (2026-12-19 revision)
 
-This section replaces any guidance in this document that permits closure with a partial smoke test, shipping every phase separately, or promotion without the owner's current authorization. It does not change the project's CI platform, actual branches or permissions.
+This section replaces any guidance in this document that permits closure with a partial smoke test, iterative milestone testing in Preview, shipping every phase separately, or promotion without the owner's current authorization. It does not change the project's CI platform, actual branches or permissions.
 
 - Keep a living phase and sprint plan with dependencies, scope, PRs and acceptance criteria. Finish and validate each milestone before closing it; PR and commit counts are not delivered features.
 - Develop in Ideavo using the project's approved branch flow. Keep the selected session and model. Documentation changes do not authorize environment, data or CI changes.
-- Every milestone must pass Preview. 100% means ALL defined acceptance cases for its scope were executed and passed on the candidate identified by its exact SHA. It does not mean universal coverage or a guarantee that no bugs exist.
+- For projects worked in Ideavo, complete all iterative verification in development. Use the existing development database or provision an isolated development database when needed. 100% means ALL acceptance cases defined for each milestone were executed and passed on the exact-SHA candidate in development. Preview is used only for the complete final verification of the already-tested candidate, before production. This does not mean universal coverage or a guarantee that no bugs exist.
 - The matrix covers complete flows, roles and permissions, error states, regressions and, where relevant, multiple users, persistence and real test integrations. Green CI, test doubles and partial smokes are separate evidence, not substitutes for acceptance. The agent runs the tests rather than asking the owner to do them.
-- Record each case's result, environment, SHA, date and evidence. Pending, failed or blocked cases prevent claiming milestone acceptance. Fix in development and repeat affected cases and regressions in Preview.
-- Group a considerable number of completed PRs into a coherent release batch based on dependencies, value and risk, without inventing a minimum count. Validate the integrated batch in Preview too; isolated PR results do not certify their combination.
-- Before production, freeze the batch PRs, SHA and scope, verify candidate CI, complete Preview acceptance, a restorable backup and rehearsed rollback. Obtain the promotion authorization required for that version and environment. Never bypass Preview or treat this guide as permission to merge or deploy.
-- Report written code, local tests, CI, Preview acceptance and production separately. Update the plan with delivered and pending work, without unmeasured percentages. After an authorized promotion, perform only minimal operational verification in production, never functional QA there.
+- Record each case's result, environment, SHA, date and evidence. Pending, failed or blocked cases prevent claiming milestone acceptance. Fix in development and repeat affected cases and regressions there. Do not use Preview for iterative tests; use it only when the complete candidate is ready for final verification. If it fails, return to development and prepare a new complete candidate before the next final pass.
+- Group a considerable number of completed PRs into a coherent release batch based on dependencies, value and risk, without inventing a minimum count. Validate the integrated batch in development too; isolated PR results do not certify their combination. After all development verification is complete, use Preview for the batch's final check before production.
+- Before production, freeze the batch PRs, SHA and scope, verify candidate CI, complete final Preview verification, a restorable backup and rehearsed rollback. Obtain the promotion authorization required for that version and environment. Never bypass Preview or treat this guide as permission to merge or deploy.
+- Report written code, development verification, CI, final Preview acceptance and production separately. Update the plan with delivered and pending work, without unmeasured percentages. After an authorized promotion, perform only minimal operational verification in production, never functional QA there.
 
 ### Loading in every project
 
